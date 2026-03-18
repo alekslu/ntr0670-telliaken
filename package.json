@@ -1,0 +1,12 @@
+{
+  "name": "t55stuse-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "install:all": "node scripts/run-workspaces.mjs install backend frontend",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/run-workspaces.mjs build backend frontend",
+    "test": "node scripts/run-workspaces.mjs test backend"
+  },
+  "devDependencies": {}
+}

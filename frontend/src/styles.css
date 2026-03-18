@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f7f3ea 0%, #f1ede1 100%);
+  color: #202020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+header h1 {
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  margin-top: 0;
+  color: #4d4d4d;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #dfd8c8;
+  border-radius: 14px;
+  padding: 1rem;
+  margin: 1rem 0;
+  box-shadow: 0 6px 16px rgba(96, 75, 28, 0.08);
+}
+
+.card.muted {
+  background: #fbf8f2;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+select,
+input {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #b7b0a1;
+  font-size: 0.95rem;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  background: #6d2e13;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #1f5d57;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #a20000;
+  font-weight: 600;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0.5rem;
+}
+
+.result-grid dt {
+  font-weight: 700;
+}
+
+.standard-meta {
+  align-self: end;
+  padding: 0.85rem;
+  background: #fbf8f2;
+  border: 1px solid #dfd8c8;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.detail-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5dece;
+  text-align: left;
+  vertical-align: top;
+}
+
+.detail-table th {
+  color: #5e4a1f;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-table tbody tr:nth-child(odd) {
+  background: #faf7f0;
+}
+
+pre {
+  background: #111;
+  color: #e8e8e8;
+  border-radius: 8px;
+  padding: 0.8rem;
+  overflow: auto;
+}
+
+@media (max-width: 700px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

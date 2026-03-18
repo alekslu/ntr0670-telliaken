@@ -1,0 +1,256 @@
+openapi: 3.1.0
+info:
+  title: Akna tellimise MVP API
+  version: 0.1.0
+  description: |
+    Spec-driven API akna tellimise MVP jaoks. Rakendus arvutab akna sisendite pohjal
+    raami mootmed, detailide valemid ja loob tellimuse kokkuvotte PDF-ina.
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/health:
+    get:
+      summary: Tervisekontroll
+      operationId: getHealth
+      responses:
+        '200':
+          description: Backend on tood
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    const: ok
+  /api/order/standard-sizes:
+    get:
+      summary: Tagastab Excelist parsitud standardmoodud
+      operationId: getStandardSizes
+      responses:
+        '200':
+          description: Standardmootude kataloog
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/StandardSize'
+  /api/order/calculate:
+    post:
+      summary: Arvutab tellimuse valjundid
+      operationId: calculateOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculateOrderRequest'
+      responses:
+        '200':
+          description: Arvutatud tellimuse andmed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculatedOrder'
+        '400':
+          description: Vigane sisend voi tooreegel ei rakendu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/order/pdf:
+    post:
+      summary: Loob arvutatud tellimusest PDF faili
+      operationId: createOrderPdf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculateOrderRequest'
+      responses:
+        '200':
+          description: Genereeritud PDF
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Vigane sisend voi tooreegel ei rakendu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    WindowType:
+      type: string
+      enum: [A, TA]
+    HingeSide:
+      type: string
+      enum: [P, V]
+    MeasurementMode:
+      type: string
+      enum: [standard, custom]
+    DetailGroupCode:
+      type: string
+      enum: [lengi, raami, klaasiliist]
+    DetailCode:
+      type: string
+      enum: [UH, AH, V, HOR, VERT]
+    ComponentDetail:
+      type: object
+      required:
+        - group
+        - code
+        - lengthExpression
+        - countToken
+        - countPerUnit
+        - countForTypeOrder
+      properties:
+        group:
+          $ref: '#/components/schemas/DetailGroupCode'
+        code:
+          $ref: '#/components/schemas/DetailCode'
+        lengthExpression:
+          type: [string, 'null']
+        countToken:
+          type: [string, 'null']
+        countPerUnit:
+          type: integer
+        countForTypeOrder:
+          type: integer
+    StandardSize:
+      type: object
+      required:
+        - id
+        - label
+        - productType
+        - defaultWindowType
+        - defaultHingeSide
+        - widthMm
+        - heightMm
+        - typeOrderQuantity
+        - details
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        productType:
+          type: string
+        defaultWindowType:
+          $ref: '#/components/schemas/WindowType'
+        defaultHingeSide:
+          $ref: '#/components/schemas/HingeSide'
+        widthMm:
+          type: integer
+        heightMm:
+          type: integer
+        typeOrderQuantity:
+          type: integer
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComponentDetail'
+    CalculateOrderRequest:
+      oneOf:
+        - type: object
+          required:
+            - windowType
+            - hingeSide
+            - measurementMode
+            - standardSizeId
+          properties:
+            windowType:
+              $ref: '#/components/schemas/WindowType'
+            hingeSide:
+              $ref: '#/components/schemas/HingeSide'
+            measurementMode:
+              type: string
+              const: standard
+            standardSizeId:
+              type: string
+        - type: object
+          required:
+            - windowType
+            - hingeSide
+            - measurementMode
+            - customWidthMm
+            - customHeightMm
+          properties:
+            windowType:
+              $ref: '#/components/schemas/WindowType'
+            hingeSide:
+              $ref: '#/components/schemas/HingeSide'
+            measurementMode:
+              type: string
+              const: custom
+            customWidthMm:
+              type: integer
+              minimum: 500
+              maximum: 2400
+            customHeightMm:
+              type: integer
+              minimum: 500
+              maximum: 2400
+    CalculatedOrder:
+      type: object
+      required:
+        - windowType
+        - hingeSide
+        - measurementMode
+        - productType
+        - widthMm
+        - heightMm
+        - frameWidthMm
+        - frameHeightMm
+        - sashCount
+        - details
+        - ruleVersion
+      properties:
+        windowType:
+          $ref: '#/components/schemas/WindowType'
+        hingeSide:
+          $ref: '#/components/schemas/HingeSide'
+        measurementMode:
+          $ref: '#/components/schemas/MeasurementMode'
+        productType:
+          type: [string, 'null']
+        widthMm:
+          type: integer
+        heightMm:
+          type: integer
+        frameWidthMm:
+          type: integer
+        frameHeightMm:
+          type: integer
+        sashCount:
+          type: integer
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComponentDetail'
+        ruleVersion:
+          type: string
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        issues:
+          type: array
+          items:
+            type: object
+            additionalProperties: true

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./order-output.schema.json",
+  "title": "CalculatedOrder",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "windowType",
+    "hingeSide",
+    "measurementMode",
+    "productType",
+    "widthMm",
+    "heightMm",
+    "frameWidthMm",
+    "frameHeightMm",
+    "sashCount",
+    "details",
+    "ruleVersion"
+  ],
+  "properties": {
+    "windowType": {
+      "type": "string",
+      "enum": ["A", "TA"]
+    },
+    "hingeSide": {
+      "type": "string",
+      "enum": ["P", "V"]
+    },
+    "measurementMode": {
+      "type": "string",
+      "enum": ["standard", "custom"]
+    },
+    "productType": {
+      "type": ["string", "null"]
+    },
+    "widthMm": {
+      "type": "integer"
+    },
+    "heightMm": {
+      "type": "integer"
+    },
+    "frameWidthMm": {
+      "type": "integer"
+    },
+    "frameHeightMm": {
+      "type": "integer"
+    },
+    "sashCount": {
+      "type": "integer"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group",
+          "code",
+          "lengthExpression",
+          "countToken",
+          "countPerUnit",
+          "countForTypeOrder"
+        ],
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": ["lengi", "raami", "klaasiliist"]
+          },
+          "code": {
+            "type": "string",
+            "enum": ["UH", "AH", "V", "HOR", "VERT"]
+          },
+          "lengthExpression": {
+            "type": ["string", "null"]
+          },
+          "countToken": {
+            "type": ["string", "null"]
+          },
+          "countPerUnit": {
+            "type": "integer"
+          },
+          "countForTypeOrder": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "ruleVersion": {
+      "type": "string"
+    }
+  }
+}

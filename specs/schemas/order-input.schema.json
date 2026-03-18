@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./order-input.schema.json",
+  "title": "CalculateOrderRequest",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["windowType", "hingeSide", "measurementMode", "standardSizeId"],
+      "properties": {
+        "windowType": {
+          "type": "string",
+          "enum": ["A", "TA"]
+        },
+        "hingeSide": {
+          "type": "string",
+          "enum": ["P", "V"]
+        },
+        "measurementMode": {
+          "const": "standard"
+        },
+        "standardSizeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["windowType", "hingeSide", "measurementMode", "customWidthMm", "customHeightMm"],
+      "properties": {
+        "windowType": {
+          "type": "string",
+          "enum": ["A", "TA"]
+        },
+        "hingeSide": {
+          "type": "string",
+          "enum": ["P", "V"]
+        },
+        "measurementMode": {
+          "const": "custom"
+        },
+        "customWidthMm": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 2400
+        },
+        "customHeightMm": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 2400
+        }
+      }
+    }
+  ]
+}
