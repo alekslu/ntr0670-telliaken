@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { OrderForm } from "./components/OrderForm";
 import { ResultPanel } from "./components/ResultPanel";
+import { WindowList, type WindowListItem } from "./components/WindowList";
 import { fetchStandardSizes } from "./services/api";
-import type { CalculatedOrder, CalculateOrderRequest, StandardSize } from "./types/order";
+import type { CalculatedOrder, StandardSize } from "./types/order";
 
 export default function App() {
   const [sizes, setSizes] = useState<StandardSize[]>([]);
   const [result, setResult] = useState<CalculatedOrder | null>(null);
-  const [lastRequest, setLastRequest] = useState<CalculateOrderRequest | null>(null);
+  const [windowList, setWindowList] = useState<WindowListItem[]>([]);
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
@@ -22,6 +23,21 @@ export default function App() {
 
     void loadSizes();
   }, []);
+
+  function handleAddToList(qty: number) {
+    if (!result) return;
+    const label = result.standardSizeLabel
+      ? result.standardSizeLabel
+      : `${result.windowType === "A" ? "Aken" : "Topeltaken"} ${result.widthMm}×${result.heightMm} mm`;
+    setWindowList((prev) => [
+      ...prev,
+      { id: `${Date.now()}-${Math.random()}`, result, quantity: qty, label },
+    ]);
+  }
+
+  function handleRemoveFromList(id: string) {
+    setWindowList((prev) => prev.filter((item) => item.id !== id));
+  }
 
   return (
     <main className="container">
@@ -38,22 +54,18 @@ export default function App() {
       {sizes.length > 0 ? (
         <OrderForm
           sizes={sizes}
-          onResult={(calculated, request) => {
+          onResult={(calculated) => {
             setResult(calculated);
-            setLastRequest(request);
           }}
         />
       ) : (
         <p>Laen standardmootusid...</p>
       )}
 
-      {result ? <ResultPanel result={result} /> : null}
+      {result ? <ResultPanel result={result} onAddToList={handleAddToList} /> : null}
 
-      {lastRequest ? (
-        <section className="card muted">
-          <h2>Viimane sisendpayload</h2>
-          <pre>{JSON.stringify(lastRequest, null, 2)}</pre>
-        </section>
+      {windowList.length > 0 ? (
+        <WindowList items={windowList} onRemove={handleRemoveFromList} />
       ) : null}
     </main>
   );

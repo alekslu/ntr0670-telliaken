@@ -1,19 +1,32 @@
+import { useState } from "react";
 import type { CalculatedOrder } from "../types/order";
+
+const WINDOW_TYPE_LABELS: Record<string, string> = {
+  A: "Aken",
+  TA: "Topeltaken",
+};
+
+const HINGE_SIDE_LABELS: Record<string, string> = {
+  P: "Parempoolne",
+  V: "Vasakpoolne",
+};
 
 interface ResultPanelProps {
   result: CalculatedOrder;
+  onAddToList: (quantity: number) => void;
 }
 
-export function ResultPanel({ result }: ResultPanelProps) {
+export function ResultPanel({ result, onAddToList }: ResultPanelProps) {
+  const [quantity, setQuantity] = useState(1);
   return (
     <section className="card">
       <h2>Tulemus</h2>
       <dl className="result-grid">
         <dt>Akna tuup</dt>
-        <dd>{result.windowType}</dd>
+        <dd>{WINDOW_TYPE_LABELS[result.windowType] ?? result.windowType}</dd>
 
         <dt>Lingi asukoht</dt>
-        <dd>{result.hingeSide}</dd>
+        <dd>{HINGE_SIDE_LABELS[result.hingeSide] ?? result.hingeSide}</dd>
 
         <dt>Tootetyyp</dt>
         <dd>{result.productType ?? "Erimoot"}</dd>
@@ -67,6 +80,23 @@ export function ResultPanel({ result }: ResultPanelProps) {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="add-to-list">
+        <label className="add-to-list-label">
+          Kogus
+          <input
+            type="number"
+            min={1}
+            max={999}
+            value={quantity}
+            onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
+            className="quantity-input"
+          />
+        </label>
+        <button type="button" onClick={() => onAddToList(quantity)}>
+          Lisa nimekirja
+        </button>
       </div>
     </section>
   );

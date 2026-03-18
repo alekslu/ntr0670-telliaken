@@ -7,9 +7,19 @@ import type {
   StandardSize
 } from "../types/order";
 
+const WINDOW_TYPE_LABELS: Record<string, string> = {
+  A: "Aken",
+  TA: "Topeltaken",
+};
+
+const HINGE_SIDE_LABELS: Record<string, string> = {
+  P: "Parempoolne",
+  V: "Vasakpoolne",
+};
+
 interface OrderFormProps {
   sizes: StandardSize[];
-  onResult: (result: CalculatedOrder, request: CalculateOrderRequest) => void;
+  onResult: (result: CalculatedOrder) => void;
 }
 
 export function OrderForm({ sizes, onResult }: OrderFormProps) {
@@ -53,7 +63,7 @@ export function OrderForm({ sizes, onResult }: OrderFormProps) {
       setError("");
       setIsLoading(true);
       const result = await calculateOrder(payload);
-      onResult(result, payload);
+      onResult(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Arvutamine ebaonnestus");
     } finally {
@@ -117,9 +127,9 @@ export function OrderForm({ sizes, onResult }: OrderFormProps) {
               <div className="standard-meta">
                 <strong>Tootetyyp:</strong> {selectedStandardSize.productType}
                 <br />
-                <strong>Akna tuup:</strong> {selectedStandardSize.windowType}
+                <strong>Akna tuup:</strong> {WINDOW_TYPE_LABELS[selectedStandardSize.windowType] ?? selectedStandardSize.windowType}
                 <br />
-                <strong>Link:</strong> {selectedStandardSize.hingeSide}
+                <strong>Link:</strong> {HINGE_SIDE_LABELS[selectedStandardSize.hingeSide] ?? selectedStandardSize.hingeSide}
                 <br />
                 <strong>Tyyptellimuse tk:</strong> {selectedStandardSize.orderQuantity}
               </div>
@@ -130,16 +140,16 @@ export function OrderForm({ sizes, onResult }: OrderFormProps) {
             <label>
               Akna tuup
               <select value={windowType} onChange={(event) => setWindowType(event.target.value as "A" | "TA")}>
-                <option value="A">A</option>
-                <option value="TA">TA</option>
+                <option value="A">Aken</option>
+                <option value="TA">Topeltaken</option>
               </select>
             </label>
 
             <label>
               Lingi asukoht
               <select value={hingeSide} onChange={(event) => setHingeSide(event.target.value as "P" | "V")}>
-                <option value="P">P (parem)</option>
-                <option value="V">V (vasak)</option>
+                <option value="P">Parempoolne</option>
+                <option value="V">Vasakpoolne</option>
               </select>
             </label>
 

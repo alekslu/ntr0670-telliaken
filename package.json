@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "install:all": "node scripts/run-workspaces.mjs install backend frontend",
-    "dev": "node scripts/dev.mjs",
-    "build": "node scripts/run-workspaces.mjs build backend frontend",
-    "test": "node scripts/run-workspaces.mjs test backend"
+    "install:all": "node -e \"const c=require('child_process'),p=require('path'),r=p.resolve(process.env.npm_config_local_prefix||process.cwd()),win=process.platform==='win32';const lp=win?'/'+r.split(String.fromCharCode(92)).slice(4).join('/'):r;if(win){for(const w of['backend','frontend']){const{status}=c.spawnSync('wsl',['bash','-c','npm --prefix \\\"'+lp+'/'+w+'\\\" install'],{stdio:'inherit'});if(status)process.exit(status||1)}}else{for(const w of['backend','frontend']){const{status}=c.spawnSync('npm',['install'],{cwd:p.join(r,w),stdio:'inherit',shell:false});if(status)process.exit(status||1)}}\"",
+    "dev": "node -e \"const c=require('child_process'),p=require('path'),r=p.resolve(process.env.npm_config_local_prefix||process.cwd()),win=process.platform==='win32';const lp=win?'/'+r.split(String.fromCharCode(92)).slice(4).join('/'):r;if(win){c.spawnSync('wsl',['bash','-c','cd \\\"'+lp+'\\\" && node scripts/dev.mjs'],{stdio:'inherit'})}else{c.spawnSync(process.execPath,[p.join(r,'scripts','dev.mjs')],{stdio:'inherit',shell:false})}\"",
+    "build": "node -e \"const c=require('child_process'),p=require('path'),r=p.resolve(process.env.npm_config_local_prefix||process.cwd()),win=process.platform==='win32';const lp=win?'/'+r.split(String.fromCharCode(92)).slice(4).join('/'):r;if(win){for(const w of['backend','frontend']){const{status}=c.spawnSync('wsl',['bash','-c','npm --prefix \\\"'+lp+'/'+w+'\\\" run build'],{stdio:'inherit'});if(status)process.exit(status||1)}}else{for(const w of['backend','frontend']){const{status}=c.spawnSync('npm',['run','build'],{cwd:p.join(r,w),stdio:'inherit',shell:false});if(status)process.exit(status||1)}}\"",
+    "test": "node -e \"const c=require('child_process'),p=require('path'),r=p.resolve(process.env.npm_config_local_prefix||process.cwd()),win=process.platform==='win32';const lp=win?'/'+r.split(String.fromCharCode(92)).slice(4).join('/'):r;if(win){const{status}=c.spawnSync('wsl',['bash','-c','npm --prefix \\\"'+lp+'/backend\\\" run test'],{stdio:'inherit'});if(status)process.exit(status||1)}else{const{status}=c.spawnSync('npm',['run','test'],{cwd:p.join(r,'backend'),stdio:'inherit',shell:false});if(status)process.exit(status||1)}\""
   },
   "devDependencies": {}
 }

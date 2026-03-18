@@ -149,6 +149,76 @@ pre {
   overflow: auto;
 }
 
+.add-to-list {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.add-to-list-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.quantity-input {
+  width: 80px;
+}
+
+.window-list-item {
+  border: 1px solid #e5dece;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #faf7f0;
+}
+
+.window-list-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.window-list-item-label {
+  font-weight: 700;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.window-list-item-meta {
+  color: #5e4a1f;
+  font-size: 0.9rem;
+}
+
+.btn-remove {
+  background: #a20000;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover {
+  background: #c70000;
+}
+
+.window-list-aggregate {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #dfd8c8;
+}
+
 @media (max-width: 700px) {
   .result-grid {
     grid-template-columns: 1fr;
