@@ -76,3 +76,5 @@ Järgmised sammud:
 - lukustada OpenAPI + JSON schema failid
 - asendada praegune koodis peegeldatud standardkataloog automaatse Excel-importiga
 - lisada rohkem teste
+# ntr0670-telliaken
+# ntr0670-telliaken
